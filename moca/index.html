@@ -1,1 +1,435 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Corso MOCA — Dipendenti</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #0d1f0d;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── TOPBAR ── */
+#topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #1a3a1a;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.6rem 1rem;
+}
+#topbar .brand { color: #b8e6b8; font-size: 0.8rem; font-weight: 700; letter-spacing: 1px; white-space: nowrap; }
+#progress-wrap { flex: 1; background: #2a4a2a; border-radius: 99px; height: 6px; }
+#progress-bar { height: 6px; background: #4caf50; border-radius: 99px; transition: width 0.4s ease; }
+#slide-counter { color: #8bc88b; font-size: 0.78rem; white-space: nowrap; }
+
+/* ── MAIN CONTENT ── */
+#stage {
+  flex: 1;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.slide { display: none; width: 100%; max-width: 860px; border-radius: 16px; overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,0.5); animation: fadeIn 0.35s ease; }
+.slide.active { display: block; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── COVER ── */
+.slide-cover {
+  background: linear-gradient(150deg, #1b5e20, #2e7d32, #43a047);
+  padding: clamp(1.5rem, 5vw, 3rem) clamp(1rem, 4vw, 2.5rem);
+  text-align: center;
+}
+.badge { display: inline-block; background: rgba(255,255,255,0.15); color: #c8f5c8; font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; padding: 0.3rem 0.9rem; border-radius: 99px; margin-bottom: 1rem; }
+.slide-cover h1 { font-size: clamp(1.6rem, 5vw, 2.5rem); color: #fff; line-height: 1.25; margin-bottom: 0.8rem; }
+.slide-cover .subtitle { font-size: clamp(0.85rem, 2.5vw, 1rem); color: #c8f5c8; line-height: 1.7; margin-bottom: 1.5rem; max-width: 540px; margin-left: auto; margin-right: auto; }
+.icons-row { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
+.icon-item { color: rgba(255,255,255,0.85); font-size: 0.8rem; text-align: center; background: rgba(255,255,255,0.1); border-radius: 10px; padding: 0.5rem 0.8rem; min-width: 80px; }
+.icon-item span { display: block; font-size: 1.5rem; margin-bottom: 0.2rem; }
+
+/* ── SECTION DIVIDER ── */
+.slide-section {
+  background: linear-gradient(150deg, #0d1f0d, #1b3a1b);
+  padding: clamp(2rem, 6vw, 3rem) clamp(1rem, 4vw, 2.5rem);
+  text-align: center;
+}
+.slide-section .tag { color: #4caf50; font-size: 0.72rem; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 0.8rem; }
+.slide-section h2 { font-size: clamp(1.4rem, 4vw, 2rem); color: #fff; line-height: 1.3; margin-bottom: 0.8rem; }
+.slide-section p { color: #8bc88b; font-size: clamp(0.85rem, 2.5vw, 1rem); line-height: 1.7; max-width: 480px; margin: 0 auto; }
+
+/* ── LIGHT SLIDE ── */
+.slide-light { background: #f7fdf7; }
+.s-header { padding: 1rem 1.2rem; }
+.slide-light .s-header { background: linear-gradient(90deg, #2e7d32, #388e3c); }
+.s-header .label { font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.75); margin-bottom: 0.2rem; }
+.s-header h2 { font-size: clamp(1rem, 3vw, 1.4rem); font-weight: 700; color: #fff; line-height: 1.3; }
+.s-body { padding: clamp(1rem, 3vw, 1.8rem) clamp(1rem, 3vw, 1.8rem); }
+
+/* ── DARK SLIDE ── */
+.slide-dark { background: #0f1f0f; }
+.slide-dark .s-header { background: rgba(255,255,255,0.04); border-bottom: 1px solid rgba(76,175,80,0.2); }
+.slide-dark .s-header .label { color: #4caf50; }
+.slide-dark .s-header h2 { color: #fff; }
+
+/* ── INTRO TEXT ── */
+.intro { font-size: 0.88rem; color: #555; line-height: 1.65; margin-bottom: 1rem; }
+.intro-dark { font-size: 0.88rem; color: #8bc88b; line-height: 1.65; margin-bottom: 1rem; }
+
+/* ── CHECK LISTS ── */
+.check-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 1rem; }
+.check-list li { display: flex; align-items: flex-start; gap: 0.65rem; font-size: 0.87rem; color: #444; line-height: 1.55; }
+.check-list li .bul { flex-shrink: 0; width: 24px; height: 24px; background: #2e7d32; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.8rem; margin-top: 1px; }
+
+.check-list-dark { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+.check-list-dark li { display: flex; align-items: flex-start; gap: 0.65rem; font-size: 0.87rem; color: #8bc88b; line-height: 1.55; }
+.check-list-dark li .bul { flex-shrink: 0; width: 24px; height: 24px; background: #4caf50; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.8rem; margin-top: 1px; }
+
+/* ── CARDS ── */
+.card { background: #fff; border-radius: 12px; padding: 1rem 1.1rem; border-left: 4px solid #2e7d32; box-shadow: 0 2px 8px rgba(0,0,0,0.07); margin-bottom: 0.8rem; }
+.card .ci { font-size: 1.5rem; margin-bottom: 0.4rem; }
+.card h3 { font-size: 0.92rem; font-weight: 700; color: #1b3a1b; margin-bottom: 0.35rem; }
+.card p { font-size: 0.82rem; color: #555; line-height: 1.55; }
+
+.card-dark { background: rgba(255,255,255,0.06); border-radius: 12px; padding: 1rem 1.1rem; border-left: 4px solid #4caf50; margin-bottom: 0.8rem; }
+.card-dark .ci { font-size: 1.4rem; margin-bottom: 0.4rem; }
+.card-dark h3 { font-size: 0.92rem; font-weight: 700; color: #c8f5c8; margin-bottom: 0.35rem; }
+.card-dark p { font-size: 0.82rem; color: #8bc88b; line-height: 1.55; }
+
+/* ── SYMBOL CARDS ── */
+.symbols-list { display: flex; flex-direction: column; gap: 0.7rem; }
+.symbol-card { display: flex; align-items: flex-start; gap: 1rem; background: #fff; border-radius: 12px; padding: 0.9rem 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.symbol-card .sym { font-size: 2rem; flex-shrink: 0; line-height: 1; margin-top: 2px; }
+.sym-label { font-size: 0.88rem; font-weight: 700; color: #1b3a1b; margin-bottom: 0.2rem; }
+.sym-desc { font-size: 0.80rem; color: #555; line-height: 1.5; }
+.symbol-card.ok { border-left: 4px solid #4caf50; }
+.symbol-card.warn { border-left: 4px solid #f9a825; }
+.symbol-card.no { border-left: 4px solid #d32f2f; }
+
+/* ── DO / DON'T ── */
+.do-block { background: #f1fdf1; border-radius: 12px; padding: 1rem 1.1rem; border-top: 4px solid #4caf50; margin-bottom: 1rem; }
+.dont-block { background: #fdf1f1; border-radius: 12px; padding: 1rem 1.1rem; border-top: 4px solid #d32f2f; }
+.block-title { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.8rem; }
+.do-block .block-title { color: #1b5e20; }
+.dont-block .block-title { color: #8a0000; }
+.do-item, .dont-item { display: flex; gap: 0.6rem; font-size: 0.84rem; line-height: 1.55; padding: 0.4rem 0; border-bottom: 1px solid rgba(0,0,0,0.06); }
+.do-item:last-child, .dont-item:last-child { border-bottom: none; padding-bottom: 0; }
+.do-item { color: #2a5a2a; }
+.dont-item { color: #7a2020; }
+
+/* ── ALERT / INFO BOXES ── */
+.alert-box { background: #fff8e1; border-left: 4px solid #f9a825; border-radius: 10px; padding: 0.9rem 1rem; font-size: 0.83rem; color: #5a3e00; line-height: 1.6; margin: 0.8rem 0; }
+.info-box { background: rgba(76,175,80,0.1); border-left: 4px solid #4caf50; border-radius: 10px; padding: 0.9rem 1rem; font-size: 0.83rem; color: #c8f5c8; line-height: 1.6; margin: 0.8rem 0; }
+
+/* ── FLOW ── */
+.flow { display: flex; flex-direction: column; gap: 0.4rem; }
+.flow-step { background: #fff; border-left: 4px solid #2e7d32; border-radius: 10px; padding: 0.75rem 1rem; font-size: 0.85rem; font-weight: 600; color: #1b3a1b; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+.flow-step.yellow { border-left-color: #f9a825; background: #fffde7; color: #5a3e00; }
+.flow-step.green { border-left-color: #4caf50; background: #e8f5e9; color: #1b3a1b; }
+.flow-arrow { text-align: center; color: #4caf50; font-size: 1.1rem; }
+
+/* ── ROLE BLOCKS ── */
+.role-block { border-radius: 12px; padding: 1rem 1.1rem; margin-bottom: 0.8rem; }
+.role-block.emp { background: #e8f5e9; border-top: 4px solid #2e7d32; }
+.role-block.mgr { background: #ffeaea; border-top: 4px solid #b85042; }
+.role-block h3 { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.7rem; }
+.role-block.emp h3 { color: #1b5e20; }
+.role-block.mgr h3 { color: #8a0000; }
+.role-item { display: flex; gap: 0.6rem; font-size: 0.84rem; line-height: 1.5; padding: 0.35rem 0; border-bottom: 1px solid rgba(0,0,0,0.06); }
+.role-item:last-child { border-bottom: none; }
+.role-block.emp .role-item { color: #2a5a2a; }
+.role-block.mgr .role-item { color: #7a2020; }
+
+/* ── SCENARIOS ── */
+.scenario-box { background: rgba(255,255,255,0.06); border-radius: 12px; padding: 1rem 1.1rem; margin-bottom: 0.8rem; border: 1px solid rgba(76,175,80,0.15); }
+.s-tag { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1.5px; color: #4caf50; margin-bottom: 0.4rem; }
+.s-question { font-size: 0.9rem; color: #c8f5c8; font-weight: 600; margin-bottom: 0.8rem; line-height: 1.5; }
+.s-options { display: flex; flex-direction: column; gap: 0.5rem; }
+.s-btn { background: rgba(255,255,255,0.07); border: 1px solid rgba(76,175,80,0.3); color: #8bc88b; border-radius: 8px; padding: 0.6rem 0.9rem; font-size: 0.84rem; cursor: pointer; text-align: left; transition: background 0.2s; }
+.s-btn:hover:not(:disabled) { background: rgba(76,175,80,0.15); }
+.s-btn.correct { background: rgba(76,175,80,0.25); border-color: #4caf50; color: #c8f5c8; }
+.s-btn.wrong { background: rgba(211,47,47,0.2); border-color: #d32f2f; color: #ffb3b3; }
+.s-feedback { font-size: 0.82rem; color: #8bc88b; margin-top: 0.6rem; display: none; line-height: 1.5; background: rgba(76,175,80,0.08); border-radius: 8px; padding: 0.6rem 0.8rem; }
+.s-feedback.show { display: block; }
+
+/* ── FOOTER SLIDE ── */
+.slide-footer { background: linear-gradient(150deg, #1b5e20, #2e7d32); padding: clamp(1.5rem, 5vw, 2.5rem) clamp(1rem, 4vw, 2rem); text-align: center; }
+.slide-footer h2 { font-size: clamp(1.4rem, 4vw, 2rem); color: #fff; margin-bottom: 0.8rem; }
+.slide-footer p { color: #c8f5c8; font-size: clamp(0.85rem, 2.5vw, 1rem); line-height: 1.7; max-width: 520px; margin: 0 auto 1.2rem; }
+.check-pills { display: flex; flex-direction: column; gap: 0.6rem; max-width: 480px; margin: 0 auto; }
+.check-pill { background: rgba(255,255,255,0.15); color: #fff; border-radius: 10px; padding: 0.6rem 1rem; font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem; text-align: left; }
+
+/* ── NAV ── */
+#nav { position: sticky; bottom: 0; background: #0a180a; display: flex; align-items: center; justify-content: center; gap: 0.8rem; padding: 0.75rem 1rem; }
+.nav-btn { background: #1b3a1b; color: #b8e6b8; border: none; padding: 0.6rem 1.3rem; border-radius: 8px; font-size: 0.9rem; cursor: pointer; font-weight: 600; transition: background 0.2s; }
+.nav-btn:hover { background: #2a5a2a; }
+.nav-btn:disabled { background: #0f1f0f; color: #2a4a2a; cursor: default; }
+.dot-nav { display: flex; gap: 0.35rem; align-items: center; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: #1b3a1b; cursor: pointer; transition: all 0.2s; }
+.dot.active { background: #4caf50; width: 18px; border-radius: 99px; }
+
+/* ── DESKTOP TWO-COL (solo su schermi larghi) ── */
+@media (min-width: 640px) {
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .cards-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+  .cards-3 .card-dark { margin-bottom: 0; }
+  .do-dont-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .do-dont-wrap .do-block,
+  .do-dont-wrap .dont-block { margin-bottom: 0; }
+}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  <span class="brand">🍴 MOCA Dipendenti</span>
+  <div id="progress-wrap"><div id="progress-bar" style="width:10%"></div></div>
+  <span id="slide-counter">1 / 10</span>
+</div>
+
+<div id="stage">
+
+  <!-- 1. COVER -->
+  <div class="slide slide-cover active" id="s1">
+    <div class="badge">👨‍🍳 Formazione per il personale di sala e cucina</div>
+    <h1>MOCA in cucina:<br>la tua guida pratica</h1>
+    <p class="subtitle">Non devi conoscere le leggi a memoria. Devi sapere cosa fare ogni giorno per lavorare in sicurezza e tutelare i clienti.</p>
+    <div class="icons-row">
+      <div class="icon-item"><span>👀</span>Riconosci</div>
+      <div class="icon-item"><span>✅</span>Usa bene</div>
+      <div class="icon-item"><span>🚫</span>Evita errori</div>
+      <div class="icon-item"><span>📢</span>Segnala</div>
+    </div>
+  </div>
+
+  <!-- 2. COSA SONO -->
+  <div class="slide slide-light" id="s2">
+    <div class="s-header"><div class="label">Modulo 1 — Le basi</div><h2>Cos'è un MOCA? Spiegato semplicemente</h2></div>
+    <div class="s-body">
+      <p class="intro"><strong>MOCA</strong> sta per <em>Materiali e Oggetti a Contatto con gli Alimenti</em>: <strong>tutto ciò che tocca il cibo</strong> prima che arrivi al cliente.</p>
+      <ul class="check-list">
+        <li><div class="bul">🍽️</div><div>Piatti, bicchieri, posate</div></li>
+        <li><div class="bul">🥄</div><div>Mestoli, spatole</div></li>
+        <li><div class="bul">🍳</div><div>Pentole, padelle, teglie da forno</div></li>
+        <li><div class="bul">📦</div><div>Pellicola alimentare, alluminio, carta forno</div></li>
+        <li><div class="bul">🧤</div><div>Guanti monouso a contatto con gli alimenti</div></li>
+        <li><div class="bul">🪣</div><div>Contenitori per la conservazione</div></li>
+      </ul>
+      <div class="card">
+        <div class="ci">❓</div>
+        <h3>Perché è importante per me?</h3>
+        <p>Certi materiali, se danneggiati o usati male, possono <strong>rilasciare sostanze chimiche nel cibo</strong>. Questo può fare del male ai clienti e causare problemi seri al ristorante.</p>
+      </div>
+      <div class="alert-box">💡 <strong>Regola d'oro:</strong> se un oggetto tocca il cibo, deve essere <strong>certificato per il contatto alimentare</strong>. Non basta che sembri pulito.</div>
+    </div>
+  </div>
+
+  <!-- 3. RICONOSCERE -->
+  <div class="slide slide-light" id="s3">
+    <div class="s-header"><div class="label">Modulo 2 — Riconoscere i MOCA</div><h2>Come riconoscere un materiale sicuro</h2></div>
+    <div class="s-body">
+      <p class="intro">Ogni MOCA conforme deve riportare uno di questi simboli. <strong>Impara a riconoscerli prima di usare qualsiasi utensile.</strong></p>
+      <div class="symbols-list">
+        <div class="symbol-card ok"><div class="sym">🍴</div><div><div class="sym-label">Bicchiere + Forchetta</div><div class="sym-desc">Simbolo ufficiale europeo. Indica idoneità al contatto con alimenti. ✅ Puoi usarlo.</div></div></div>
+        <div class="symbol-card ok"><div class="sym">📝</div><div><div class="sym-label">"Per alimenti" / "Food grade"</div><div class="sym-desc">Dicitura equivalente al simbolo. ✅ Puoi usarlo.</div></div></div>
+        <div class="symbol-card warn"><div class="sym">🌡️</div><div><div class="sym-label">Indicazione temperatura</div><div class="sym-desc">Indica fino a che temperatura è sicuro usarlo. ⚠️ Rispettala sempre.</div></div></div>
+        <div class="symbol-card warn"><div class="sym">🚿</div><div><div class="sym-label">Non lavare in lavastoviglie</div><div class="sym-desc">Alcune plastiche si degradano con lavaggi aggressivi. ⚠️ Lava a mano.</div></div></div>
+        <div class="symbol-card warn"><div class="sym">🍋</div><div><div class="sym-label">Limitazioni d'uso</div><div class="sym-desc">Alcune ceramiche non sono idonee per alimenti acidi. ⚠️ Leggi le istruzioni.</div></div></div>
+        <div class="symbol-card no"><div class="sym">🚫</div><div><div class="sym-label">Nessun simbolo</div><div class="sym-desc">Se non c'è il simbolo 🍴 né la scritta "per alimenti", NON usarlo a contatto col cibo. ❌</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. SECTION -->
+  <div class="slide slide-section" id="s4">
+    <div class="tag">Modulo 3</div>
+    <h2>Usare i MOCA<br>nel modo giusto</h2>
+    <p>Non basta avere materiali certificati. Bisogna usarli correttamente, altrimenti diventano pericolosi lo stesso.</p>
+  </div>
+
+  <!-- 5. DO / DON'T -->
+  <div class="slide slide-light" id="s5">
+    <div class="s-header"><div class="label">Modulo 3 — Uso corretto</div><h2>Cosa fare e cosa evitare ogni giorno</h2></div>
+    <div class="s-body">
+      <div class="do-dont-wrap">
+        <div class="do-block">
+          <div class="block-title">✅ Fai sempre così</div>
+          <div class="do-item"><span>✅</span>Controlla il simbolo 🍴 prima di usare un contenitore nuovo</div>
+          <div class="do-item"><span>✅</span>Rispetta la temperatura massima indicata sul materiale</div>
+          <div class="do-item"><span>✅</span>Sostituisci contenitori graffiati o scheggiati</div>
+          <div class="do-item"><span>✅</span>Usa la pellicola alimentare solo se riporta "per alimenti"</div>
+          <div class="do-item"><span>✅</span>Lava a mano i contenitori dove indicato</div>
+          <div class="do-item"><span>✅</span>Usa guanti monouso certificati food-grade</div>
+        </div>
+        <div class="dont-block">
+          <div class="block-title">❌ Non fare mai</div>
+          <div class="dont-item"><span>❌</span>Usare secchi o contenitori da pulizie per il cibo</div>
+          <div class="dont-item"><span>❌</span>Scaldare cibo in plastica non adatta al microonde</div>
+          <div class="dont-item"><span>❌</span>Usare pellicola o alluminio generico a contatto diretto col cibo</div>
+          <div class="dont-item"><span>❌</span>Usare stoviglie scheggiate o molto graffiate</div>
+          <div class="dont-item"><span>❌</span>Usare materiali non certificati "tanto è per poco"</div>
+          <div class="dont-item"><span>❌</span>Improvvisare con lattine, bicchieri da ufficio, ecc.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. MATERIALI SPECIFICI -->
+  <div class="slide slide-dark" id="s6">
+    <div class="s-header"><div class="label">Modulo 3 — Uso corretto</div><h2>Attenzione a questi materiali</h2></div>
+    <div class="s-body">
+      <div class="cards-3">
+        <div class="card-dark"><div class="ci">🧴</div><h3>Contenitori di plastica</h3><p>La plastica graffiata o usurata può rilasciare microplastiche nel cibo. Sostituiscila appena mostra segni di usura visibile.</p></div>
+        <div class="card-dark"><div class="ci">🏺</div><h3>Ceramiche e terracotta</h3><p>Gli smalti non certificati possono contenere <strong>piombo o cadmio</strong>. Non usare ceramiche artigianali per alimenti acidi (pomodoro, aceto, limone).</p></div>
+        <div class="card-dark"><div class="ci">🫙</div><h3>Pellicola e alluminio</h3><p>L'alluminio a contatto con cibi acidi può cedere metallo al cibo. Usa <strong>carta forno come strato separatore</strong> se necessario.</p></div>
+      </div>
+      <div class="info-box">💡 <strong>Regola pratica:</strong> se un materiale mostra graffi profondi, crepe o scolorimento — toglilo e segnalalo subito al responsabile.</div>
+    </div>
+  </div>
+
+  <!-- 7. QUANDO SEGNALARE -->
+  <div class="slide slide-light" id="s7">
+    <div class="s-header"><div class="label">Modulo 4 — Segnalazione</div><h2>Quando devi segnalare al responsabile</h2></div>
+    <div class="s-body">
+      <p class="intro">Non sei responsabile di acquistare i MOCA — <strong>questo spetta al gestore</strong>. Ma sei responsabile di segnalare subito quando noti qualcosa di sbagliato.</p>
+      <div class="flow">
+        <div class="flow-step">👀 Noti stoviglie scheggiate, contenitori danneggiati o senza simbolo</div>
+        <div class="flow-arrow">▼</div>
+        <div class="flow-step yellow">⚠️ Togli subito il materiale dalla linea di lavoro</div>
+        <div class="flow-arrow">▼</div>
+        <div class="flow-step">📢 Segnala immediatamente al responsabile / chef / titolare</div>
+        <div class="flow-arrow">▼</div>
+        <div class="flow-step">🏷️ Etichetta il materiale come "NON USARE"</div>
+        <div class="flow-arrow">▼</div>
+        <div class="flow-step green">✅ Il responsabile decide se sostituire o richiedere nuova certificazione</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. SCENARI -->
+  <div class="slide slide-dark" id="s8">
+    <div class="s-header"><div class="label">Modulo 5 — Casi pratici</div><h2>Cosa faresti tu? Metti alla prova le tue conoscenze</h2></div>
+    <div class="s-body">
+      <div class="scenario-box">
+        <div class="s-tag">Scenario 1</div>
+        <div class="s-question">Trovi in magazzino un contenitore di plastica senza nessun simbolo. Devi metterci le verdure per il servizio serale. Cosa fai?</div>
+        <div class="s-options">
+          <button class="s-btn" onclick="answer(this,false,'f1')">Lo uso, sembra pulito</button>
+          <button class="s-btn" onclick="answer(this,false,'f1')">Lo uso solo per poco tempo</button>
+          <button class="s-btn" onclick="answer(this,true,'f1')">Non lo uso e segnalo al responsabile</button>
+        </div>
+        <div class="s-feedback" id="f1">✅ Corretto! Senza il simbolo 🍴 o la scritta "per alimenti", il contenitore potrebbe non essere idoneo. Non usarlo mai e segnalalo subito.</div>
+      </div>
+      <div class="scenario-box">
+        <div class="s-tag">Scenario 2</div>
+        <div class="s-question">Stai preparando una marinatura al limone. Hai solo una ciotola di ceramica artigianale colorata, senza etichette. Cosa fai?</div>
+        <div class="s-options">
+          <button class="s-btn" onclick="answer(this,false,'f2')">La uso, è ceramica quindi va bene</button>
+          <button class="s-btn" onclick="answer(this,true,'f2')">Cerco un contenitore in acciaio inox o vetro certificato</button>
+          <button class="s-btn" onclick="answer(this,false,'f2')">La uso solo per marinature brevi</button>
+        </div>
+        <div class="s-feedback" id="f2">✅ Giusto! Le ceramiche artigianali non certificate possono contenere metalli pesanti che si liberano a contatto con alimenti acidi.</div>
+      </div>
+      <div class="scenario-box">
+        <div class="s-tag">Scenario 3</div>
+        <div class="s-question">Un contenitore di plastica ha molti graffi profondi. Il servizio sta per iniziare. Cosa fai?</div>
+        <div class="s-options">
+          <button class="s-btn" onclick="answer(this,false,'f3')">Lo uso, lo lavo bene prima</button>
+          <button class="s-btn" onclick="answer(this,true,'f3')">Lo tolgo, uso un contenitore integro e segnalo</button>
+          <button class="s-btn" onclick="answer(this,false,'f3')">Lo uso solo per le verdure</button>
+        </div>
+        <div class="s-feedback" id="f3">✅ Esatto! I graffi profondi trattengono batteri e possono cedere microplastiche nel cibo.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. RUOLI -->
+  <div class="slide slide-light" id="s9">
+    <div class="s-header"><div class="label">Modulo 6 — Ruoli e responsabilità</div><h2>Cosa spetta a te e cosa al tuo responsabile</h2></div>
+    <div class="s-body">
+      <div class="role-block emp">
+        <h3>👨‍🍳 Tu — dipendente</h3>
+        <div class="role-item"><span>✅</span>Verificare il simbolo 🍴 prima di usare materiali nuovi o sconosciuti</div>
+        <div class="role-item"><span>✅</span>Non usare materiali danneggiati o senza certificazione visibile</div>
+        <div class="role-item"><span>✅</span>Rispettare le indicazioni d'uso (temperatura, tipo di alimento)</div>
+        <div class="role-item"><span>✅</span>Segnalare subito anomalie al responsabile</div>
+        <div class="role-item"><span>✅</span>Non improvvisare usando contenitori non alimentari</div>
+      </div>
+      <div class="role-block mgr">
+        <h3>👔 Il tuo responsabile / titolare</h3>
+        <div class="role-item"><span>📌</span>Acquistare MOCA solo da fornitori certificati</div>
+        <div class="role-item"><span>📌</span>Raccogliere e conservare le Dichiarazioni di Conformità</div>
+        <div class="role-item"><span>📌</span>Sostituire i materiali non conformi segnalati</div>
+        <div class="role-item"><span>📌</span>Gestire i rapporti con fornitori e autorità</div>
+        <div class="role-item"><span>📌</span>Formare il personale sulle corrette procedure</div>
+      </div>
+      <div class="alert-box"><strong>📌 Da ricordare:</strong> se segnali un problema e non viene risolto, hai comunque fatto la tua parte. Annota la segnalazione e la data per tutelarti.</div>
+    </div>
+  </div>
+
+  <!-- 10. FINALE -->
+  <div class="slide slide-footer" id="s10">
+    <h2>✅ Hai completato il corso!</h2>
+    <p>Questi sono i 5 comportamenti che devi mettere in pratica ogni giorno nel tuo lavoro:</p>
+    <div class="check-pills">
+      <div class="check-pill">✓ Cerca il simbolo 🍴 prima di usare qualsiasi materiale</div>
+      <div class="check-pill">✓ Non usare mai materiali graffiati o danneggiati</div>
+      <div class="check-pill">✓ Rispetta sempre la temperatura indicata</div>
+      <div class="check-pill">✓ Mai usare contenitori non alimentari per il cibo</div>
+      <div class="check-pill">✓ Segnala subito al responsabile qualsiasi problema</div>
+    </div>
+  </div>
+
+</div><!-- /stage -->
+
+<div id="nav">
+  <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>← Precedente</button>
+  <div class="dot-nav" id="dotNav"></div>
+  <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">Successivo →</button>
+</div>
+
+<script>
+  const total = 10; let cur = 1;
+  const dotNav = document.getElementById('dotNav');
+  for (let i = 1; i <= total; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===1?' active':'');
+    d.onclick = () => goTo(i);
+    dotNav.appendChild(d);
+  }
+  function goTo(n) {
+    document.getElementById('s'+cur).classList.remove('active');
+    dotNav.children[cur-1].classList.remove('active');
+    cur = n;
+    document.getElementById('s'+cur).classList.add('active');
+    dotNav.children[cur-1].classList.add('active');
+    document.getElementById('slide-counter').textContent = cur+' / '+total;
+    document.getElementById('progress-bar').style.width = ((cur/total)*100)+'%';
+    document.getElementById('prevBtn').disabled = cur===1;
+    document.getElementById('nextBtn').disabled = cur===total;
+    document.getElementById('nextBtn').textContent = cur===total ? '✓ Fine corso' : 'Successivo →';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function changeSlide(d) { const n=cur+d; if(n>=1&&n<=total) goTo(n); }
+  function answer(btn, correct, fid) {
+    btn.closest('.scenario-box').querySelectorAll('.s-btn').forEach(b=>b.disabled=true);
+    btn.classList.add(correct?'correct':'wrong');
+    if(correct) document.getElementById(fid).classList.add('show');
+    else btn.textContent += ' ✗';
+  }
+  document.addEventListener('keydown', e => {
+    if(e.key==='ArrowRight'||e.key==='ArrowDown') changeSlide(1);
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp') changeSlide(-1);
+  });
+</script>
+</body>
+</html>
