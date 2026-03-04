@@ -35,7 +35,7 @@
     align-items: center;
     justify-content: center;
     padding: 1.5rem 2rem;
-    overflow: hidden;
+    overflow-y: auto;
   }
 
   .slide { display: none; width: 100%; max-width: 900px; min-height: 460px; border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.5); animation: fadeIn 0.4s ease; }
@@ -165,6 +165,47 @@
   .slide-footer p { color: #c8f5c8; font-size: 1rem; line-height: 1.7; max-width: 550px; margin: 0 auto 1.5rem; }
   .checklist-footer { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; }
   .check-pill { background: rgba(255,255,255,0.15); color: #fff; border-radius: 99px; padding: 0.35rem 1rem; font-size: 0.80rem; display: flex; align-items: center; gap: 0.4rem; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    #stage { padding: 0.8rem; align-items: flex-start; overflow-y: auto; }
+    .slide { min-height: unset; border-radius: 14px; }
+    .slide.active { display: block; }
+
+    .slide-cover { padding: 2rem 1.2rem; }
+    .slide-cover h1 { font-size: 1.7rem; }
+    .slide-cover .subtitle { font-size: 0.88rem; }
+    .slide-cover .icons-row { gap: 0.8rem; flex-wrap: wrap; }
+
+    .slide-section { padding: 2rem 1.2rem; }
+    .slide-section h2 { font-size: 1.5rem; }
+
+    .slide-content .slide-header,
+    .slide-dark .slide-header { padding: 1rem 1.2rem; }
+    .slide-content .slide-header h2,
+    .slide-dark .slide-header h2 { font-size: 1.15rem; }
+    .slide-content .slide-body,
+    .slide-dark .slide-body { padding: 1.2rem; }
+
+    .two-col { grid-template-columns: 1fr; gap: 1rem; }
+    .cards-2 { grid-template-columns: 1fr; }
+    .cards-3 { grid-template-columns: 1fr; }
+    .do-dont { grid-template-columns: 1fr; }
+    .symbol-grid { grid-template-columns: 1fr 1fr; gap: 0.7rem; }
+
+    .role-block { margin-bottom: 0.8rem; }
+
+    .slide-footer { padding: 2rem 1.2rem; }
+    .slide-footer h2 { font-size: 1.5rem; }
+    .checklist-footer { flex-direction: column; align-items: stretch; }
+    .check-pill { border-radius: 10px; }
+
+    #topbar .brand { font-size: 0.72rem; }
+    #progress-wrap { max-width: 120px; margin: 0 0.6rem; }
+    .nav-btn { padding: 0.5rem 0.9rem; font-size: 0.82rem; }
+    .dot { width: 6px; height: 6px; }
+    .dot.active { width: 14px; }
+  }
 
   /* NAV */
   #nav { display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 0.75rem 1.5rem; background: #0a180a; flex-shrink: 0; }
