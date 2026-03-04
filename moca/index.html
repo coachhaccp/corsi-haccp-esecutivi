@@ -7,11 +7,12 @@
 
 <style>
 
-*{box-sizing:border-box;margin:0;padding:0}
+*{box-sizing:border-box;margin:0;padding:0;}
 
 body{
-font-family:Arial,Helvetica,sans-serif;
+font-family:'Segoe UI',Arial,sans-serif;
 background:#0d1f0d;
+color:#333;
 display:flex;
 flex-direction:column;
 min-height:100vh;
@@ -19,26 +20,39 @@ min-height:100vh;
 
 #topbar{
 background:#1a3a1a;
-color:#b8e6b8;
-padding:10px 15px;
 display:flex;
 align-items:center;
 justify-content:space-between;
+padding:0.6rem 1.2rem;
+}
+
+.brand{
+color:#b8e6b8;
+font-size:0.85rem;
+font-weight:600;
+letter-spacing:1px;
+text-transform:uppercase;
 }
 
 #progress-wrap{
 flex:1;
-height:6px;
+max-width:300px;
+margin:0 1rem;
 background:#2a4a2a;
-margin:0 10px;
-border-radius:20px;
+border-radius:999px;
+height:6px;
 }
 
 #progress-bar{
 height:6px;
 background:#4caf50;
-border-radius:20px;
-width:10%;
+border-radius:999px;
+transition:width .4s;
+}
+
+#slide-counter{
+color:#8bc88b;
+font-size:0.82rem;
 }
 
 #stage{
@@ -46,70 +60,80 @@ flex:1;
 display:flex;
 justify-content:center;
 align-items:flex-start;
-padding:20px;
+padding:1.2rem;
 overflow:auto;
 }
 
 .slide{
 display:none;
-max-width:900px;
 width:100%;
+max-width:900px;
 background:white;
-border-radius:15px;
-padding:25px;
-box-shadow:0 15px 40px rgba(0,0,0,.4);
+border-radius:18px;
+box-shadow:0 20px 50px rgba(0,0,0,.4);
 }
 
 .slide.active{
 display:block;
 }
 
-h1,h2{margin-bottom:10px}
-p{margin-bottom:10px;line-height:1.6}
-
-.cards{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:15px;
-margin-top:15px;
+.slide-header{
+background:linear-gradient(90deg,#2e7d32,#388e3c);
+padding:1.2rem 1.5rem;
+color:white;
 }
 
-.card{
-background:#f7f7f7;
-padding:12px;
-border-radius:10px;
+.slide-header h2{
+font-size:1.4rem;
 }
 
-.symbol-grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:12px;
-margin-top:15px;
+.slide-body{
+padding:1.5rem;
 }
 
-.symbol-card{
-background:#f5f5f5;
-padding:12px;
-border-radius:10px;
-text-align:center;
+.check-list{
+list-style:none;
+display:flex;
+flex-direction:column;
+gap:.6rem;
+}
+
+.check-list li{
+display:flex;
+gap:.6rem;
+font-size:.85rem;
+line-height:1.5;
+}
+
+.bullet{
+width:20px;
+height:20px;
+background:#2e7d32;
+border-radius:50%;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:.7rem;
 }
 
 #nav{
 background:#0a180a;
-padding:10px;
 display:flex;
 justify-content:center;
-gap:10px;
+align-items:center;
+gap:1rem;
+padding:.7rem;
 }
 
 .nav-btn{
 background:#1b3a1b;
 color:#b8e6b8;
 border:none;
-padding:8px 15px;
+padding:.55rem 1.2rem;
 border-radius:8px;
+font-weight:600;
 cursor:pointer;
-font-weight:bold;
 }
 
 .nav-btn:hover{
@@ -118,8 +142,7 @@ background:#2a5a2a;
 
 .dot-nav{
 display:flex;
-gap:5px;
-align-items:center;
+gap:.4rem;
 }
 
 .dot{
@@ -132,24 +155,8 @@ cursor:pointer;
 
 .dot.active{
 background:#4caf50;
-width:16px;
-border-radius:20px;
-}
-
-@media(max-width:700px){
-
-.cards{
-grid-template-columns:1fr;
-}
-
-.symbol-grid{
-grid-template-columns:1fr 1fr;
-}
-
-.slide{
-padding:18px;
-}
-
+width:18px;
+border-radius:999px;
 }
 
 </style>
@@ -158,7 +165,7 @@ padding:18px;
 <body>
 
 <div id="topbar">
-<span>🍴 Corso MOCA</span>
+<span class="brand">🍴 Corso MOCA — Dipendenti</span>
 
 <div id="progress-wrap">
 <div id="progress-bar"></div>
@@ -169,130 +176,67 @@ padding:18px;
 
 <div id="stage">
 
-<div class="slide active">
-<h1>MOCA in cucina</h1>
-<p>Materiali e oggetti a contatto con alimenti.</p>
-<p>Questa guida ti spiega cosa devi fare ogni giorno per lavorare in sicurezza.</p>
+<div class="slide active" id="s1">
+
+<div class="slide-header">
+<h2>MOCA in cucina</h2>
 </div>
 
-<div class="slide">
-<h2>Cosa sono i MOCA</h2>
-<p>MOCA significa Materiali e Oggetti a Contatto con Alimenti.</p>
+<div class="slide-body">
 
-<div class="cards">
-<div class="card">Piatti e bicchieri</div>
-<div class="card">Pentole e padelle</div>
-<div class="card">Contenitori</div>
-<div class="card">Pellicola alimentare</div>
-</div>
-</div>
+<p style="margin-bottom:1rem">
+Materiali e oggetti a contatto con alimenti.
+</p>
 
-<div class="slide">
-<h2>Come riconoscere un materiale sicuro</h2>
-
-<div class="symbol-grid">
-
-<div class="symbol-card">
-🍴<br>
-Simbolo alimentare
-</div>
-
-<div class="symbol-card">
-📝<br>
-Scritta "per alimenti"
-</div>
-
-<div class="symbol-card">
-🌡️<br>
-Limiti temperatura
-</div>
-
-</div>
-
-</div>
-
-<div class="slide">
-<h2>Uso corretto</h2>
-
-<p>Controlla sempre che il materiale sia idoneo al contatto con alimenti.</p>
-
-<ul>
-<li>Non usare materiali danneggiati</li>
-<li>Rispetta le temperature</li>
-<li>Sostituisci contenitori graffiati</li>
+<ul class="check-list">
+<li><div class="bullet">🍽️</div>Piatti e bicchieri</li>
+<li><div class="bullet">🥄</div>Mestoli</li>
+<li><div class="bullet">🍳</div>Pentole</li>
+<li><div class="bullet">📦</div>Contenitori</li>
 </ul>
 
 </div>
-
-<div class="slide">
-<h2>Quando segnalare</h2>
-
-<p>Segnala al responsabile quando trovi:</p>
-
-<ul>
-<li>stoviglie scheggiate</li>
-<li>contenitori senza simbolo alimentare</li>
-<li>materiali molto graffiati</li>
-</ul>
-
-</div>
-
-<div class="slide">
-<h2>Corso completato</h2>
-
-<p>Ricorda sempre:</p>
-
-<ul>
-<li>cerca il simbolo alimentare</li>
-<li>non usare materiali danneggiati</li>
-<li>se hai dubbi segnala subito</li>
-</ul>
-
 </div>
 
 </div>
 
 <div id="nav">
-
 <button class="nav-btn" id="prevBtn">← Precedente</button>
-
 <div class="dot-nav" id="dotNav"></div>
-
 <button class="nav-btn" id="nextBtn">Successivo →</button>
-
 </div>
 
 <script>
 
-const slides=document.querySelectorAll(".slide");
+const slides=document.querySelectorAll('.slide');
 const total=slides.length;
 let cur=0;
 
-const counter=document.getElementById("slide-counter");
-const progress=document.getElementById("progress-bar");
-const dotNav=document.getElementById("dotNav");
+const counter=document.getElementById('slide-counter');
+const progress=document.getElementById('progress-bar');
+const dotNav=document.getElementById('dotNav');
 
 slides.forEach((s,i)=>{
-let dot=document.createElement("div");
-dot.className="dot"+(i==0?" active":"");
-dot.onclick=()=>goTo(i);
-dotNav.appendChild(dot);
+const d=document.createElement('div');
+d.className='dot'+(i===0?' active':'');
+d.onclick=()=>goTo(i);
+dotNav.appendChild(d);
 });
 
 function update(){
 
-slides.forEach(s=>s.classList.remove("active"));
-slides[cur].classList.add("active");
+slides.forEach(s=>s.classList.remove('active'));
+slides[cur].classList.add('active');
 
-dotNav.querySelectorAll(".dot").forEach(d=>d.classList.remove("active"));
-dotNav.children[cur].classList.add("active");
+dotNav.querySelectorAll('.dot').forEach(d=>d.classList.remove('active'));
+dotNav.children[cur].classList.add('active');
 
-counter.textContent=(cur+1)+" / "+total;
+counter.textContent=(cur+1)+' / '+total;
 
-progress.style.width=((cur+1)/total*100)+"%";
+progress.style.width=((cur+1)/total*100)+'%';
 
-document.getElementById("prevBtn").disabled=cur==0;
-document.getElementById("nextBtn").disabled=cur==total-1;
+document.getElementById('prevBtn').disabled=cur===0;
+document.getElementById('nextBtn').disabled=cur===total-1;
 
 }
 
@@ -301,8 +245,8 @@ cur=n;
 update();
 }
 
-document.getElementById("prevBtn").onclick=()=>{if(cur>0){cur--;update()}};
-document.getElementById("nextBtn").onclick=()=>{if(cur<total-1){cur++;update()}};
+document.getElementById('prevBtn').onclick=()=>{if(cur>0){cur--;update();}};
+document.getElementById('nextBtn').onclick=()=>{if(cur<total-1){cur++;update();}};
 
 update();
 
